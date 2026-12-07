@@ -16,6 +16,7 @@ Challenge:
 emotionRadios.addEventListener('change', function(e){
     console.log(e.target.value, e.target.id);
 })
+
 function getEmotionsArray(cats){
     const emotionsArray = []
     for (let cat of cats){
