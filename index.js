@@ -7,8 +7,11 @@ emotionRadios.addEventListener('change',highlightCheckedOption)
 getImageBtn.addEventListener('click', getMatchingCatsArray);
 
 function getMatchingCatsArray(){
-    const selectedEmotion = document.querySelector('input[type="radio"]:checked');
-    console.log(selectedEmotion.value);
+    if(document.querySelector('input[type="radio"]:checked')){
+        const selectedEmotion = document.querySelector('input[type="radio"]:checked');
+        console.log(selectedEmotion.value);
+    }
+    
 }
 
 function highlightCheckedOption(e){
