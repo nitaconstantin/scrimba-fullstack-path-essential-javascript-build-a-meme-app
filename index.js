@@ -2,14 +2,17 @@ import { catsData } from '/data.js'
 
 const emotionRadios = document.getElementById('emotion-radios')
 const getImageBtn = document.querySelector('#get-image-btn');
+const gifsOnlyOption = document.querySelector('#gifs-only-option');
 
 emotionRadios.addEventListener('change',highlightCheckedOption)
 getImageBtn.addEventListener('click', getMatchingCatsArray);
 
 function getMatchingCatsArray(){
+    const isGif = gifsOnlyOption.checked;
     if(document.querySelector('input[type="radio"]:checked')){
         const selectedEmotion = document.querySelector('input[type="radio"]:checked');
         console.log(selectedEmotion.value);
+        console.log(isGif)
     }
     
 }
