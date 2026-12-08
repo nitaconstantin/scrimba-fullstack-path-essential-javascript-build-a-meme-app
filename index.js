@@ -16,7 +16,18 @@ Challenge:
 emotionRadios.addEventListener('change',highlightCheckedOption)
 
 function highlightCheckedOption(e){
-    document.getElementById(e.target.id).parentElement.classList.add('highlight');
+/*
+Challenge:
+1. Create an array of all items that have 
+   the "radio" class.
+2. Iterate over the array and remove the 
+   "highlight" class from each one.
+*/ 
+    const radioArray = document.getElementsByClassName('radio');
+    for(let radio of radioArray){
+        radio.classList.remove('highlight');
+    }
+    document.getElementById(e.target.id).parentElement.classList.add('highlight')
 }
 
 function getEmotionsArray(cats){
