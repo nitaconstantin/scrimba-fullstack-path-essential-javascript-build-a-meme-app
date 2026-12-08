@@ -13,9 +13,11 @@ Challenge:
    'click'. Google what event to listen for - I've already 
    given you a clue!
 */
-emotionRadios.addEventListener('change', function(e){
-    console.log(e.target.value, e.target.id);
-})
+emotionRadios.addEventListener('change',highlightCheckedOption)
+
+function highlightCheckedOption(e){
+    document.getElementById(e.target.id).parentElement.classList.add('highlight');
+}
 
 function getEmotionsArray(cats){
     const emotionsArray = []
