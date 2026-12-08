@@ -1,28 +1,18 @@
 import { catsData } from '/data.js'
 
 const emotionRadios = document.getElementById('emotion-radios')
+const getImageBtn = document.querySelector('#get-image-btn');
 
-
-/*
-Challenge:
-1. Add an eventListener to emotionRadios that will listen 
-   out for any *change* in our radio buttons. When it detects
-   a change, it should log out the id of the element that 
-   was selected.
-⚠️️ ️T️h️is won't work if the eventListener is listening out for a 
-   'click'. Google what event to listen for - I've already 
-   given you a clue!
-*/
 emotionRadios.addEventListener('change',highlightCheckedOption)
+getImageBtn.addEventListener('click', getMatchingCatsArray);
+
+function getMatchingCatsArray(){
+    const selectedEmotion = document.querySelector('input[type="radio"]:checked');
+    console.log(selectedEmotion.value);
+}
 
 function highlightCheckedOption(e){
-/*
-Challenge:
-1. Create an array of all items that have 
-   the "radio" class.
-2. Iterate over the array and remove the 
-   "highlight" class from each one.
-*/ 
+
     const radioArray = document.getElementsByClassName('radio');
     for(let radio of radioArray){
         radio.classList.remove('highlight');
@@ -34,7 +24,6 @@ function getEmotionsArray(cats){
     const emotionsArray = []
     for (let cat of cats){
         for (let emotion of cat.emotionTags){
-            // emotionsArray.push(emotion)
             if(!emotionsArray.includes(emotion)){
                 emotionsArray.push(emotion)
             }
