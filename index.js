@@ -10,9 +10,21 @@ getImageBtn.addEventListener('click', getMatchingCatsArray);
 function getMatchingCatsArray(){
     const isGif = gifsOnlyOption.checked;
     if(document.querySelector('input[type="radio"]:checked')){
-        const selectedEmotion = document.querySelector('input[type="radio"]:checked');
+        const selectedEmotion = document.querySelector('input[type="radio"]:checked').value;
         console.log(selectedEmotion.value);
         console.log(isGif)
+
+                /*
+        Challenge:
+        1. Use the .filter() and .includes() methods to get 
+        an array of cats which have the selected emotion
+        in their emotionTags array. 
+        2. Store this array in a const and log it out to check
+        it's working. Think: what would be a good name for the
+        const?
+        */ 
+       const matchingCatsArray = catsData.filter((cat) => { return cat.emotionTags.includes(selectedEmotion)});
+       console.log(matchingCatsArray);
     }
     
 }
