@@ -23,8 +23,16 @@ function getMatchingCatsArray(){
         it's working. Think: what would be a good name for the
         const?
         */ 
-       const matchingCatsArray = catsData.filter((cat) => { return cat.emotionTags.includes(selectedEmotion)});
-       console.log(matchingCatsArray);
+       const matchingCatsArray = catsData.filter((cat) => { 
+        
+            if(gifsOnlyOption.checked){
+                return cat.emotionTags.includes(selectedEmotion) && cat.isGif
+            }else{
+                return cat.emotionTags.includes(selectedEmotion);
+            }
+    
+        });
+       return matchingCatsArray;
     }
     
 }
