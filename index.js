@@ -176,24 +176,22 @@ const getImageBtn = document.querySelector('#get-image-btn');
 const gifsOnlyOption = document.querySelector('#gifs-only-option');
 const memeModalInner = document.getElementById('meme-modal-inner')
 const memeModal = document.getElementById('meme-modal')
+const memeModalCloseBtn = document.getElementById('meme-modal-close-btn')
 
 emotionRadios.addEventListener('change',highlightCheckedOption)
 getImageBtn.addEventListener('click', renderCat);
+
+memeModalCloseBtn.addEventListener('click', closeModal);
+
+function closeModal(){
+    memeModal.style.display = 'none';
+}
 
 function getMatchingCatsArray(){
     const isGif = gifsOnlyOption.checked;
     if(document.querySelector('input[type="radio"]:checked')){
         const selectedEmotion = document.querySelector('input[type="radio"]:checked').value;
 
-                /*
-        Challenge:
-        1. Use the .filter() and .includes() methods to get 
-        an array of cats which have the selected emotion
-        in their emotionTags array. 
-        2. Store this array in a const and log it out to check
-        it's working. Think: what would be a good name for the
-        const?
-        */ 
        const matchingCatsArray = catsData.filter((cat) => { 
         
             if(gifsOnlyOption.checked){
@@ -209,28 +207,12 @@ function getMatchingCatsArray(){
 }
 
 function getSingleCatObject(){
-/*  Challenge:
-1. Inside this function, call getMatchingCatsArray 
-   and save whatever it returns to a const called 
-   “catsArray”. 
-*/  
-/*
-Challenge:
-1. Set up an if to check if there is only one
-   cat object in the array. If there is, log
-   out that cat object (but not the whole array!)
-   {}
-   Test: "happy", animated GIFS only checked.
-*/ 
+
     const catsArray = getMatchingCatsArray();
     if(catsArray.length === 1){
         return catsArray[0];
     }else{
-        /*
-        Challenge:
-        1. If catsArray has more than one object, 
-        select an object at random and log it out.
-        */ 
+       
        const randomNumber = Math.floor(Math.random() * catsArray.length);
        return catsArray[randomNumber];
     }
@@ -239,22 +221,7 @@ Challenge:
 }
 
 function renderCat(){
-    /*
-Challenge:
-1. Take the object that is returned by 
-   getSingleCatObject and save it to a const 
-   called "catObject".
-2. Set memeModalInner’s innerHTML to the HTML 
-   string below, remembering to insert the relevant 
-   data from catObject to replace the UPPERCASE text.
-3. Set memeModal’s display property to "flex". 
- 
-       `<img 
-        class="cat-img" 
-        src="./images/CAT IMAGE"
-        alt="CAT ALT TEXT"
-        >`
-*/ 
+
     const catObject = getSingleCatObject();
     memeModalInner.innerHTML = `
         <img 
@@ -300,9 +267,7 @@ function renderEmotionsRadios(cats){
                     id="${emotion}"
                     value="${emotion}"
                     name='emotions'
-                />
-                
-                
+                />                
             </div>`
     }
     emotionRadios.innerHTML = radioItems
